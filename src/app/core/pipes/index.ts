@@ -1,0 +1,1 @@
+export { ScoreFullNamePipe } from './score-full-name-pipe';

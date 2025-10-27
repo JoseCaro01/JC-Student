@@ -1,0 +1,41 @@
+<form [formGroup]="createOrUpdateCourse" (ngSubmit)="onSubmit()" class="container py-3 card" autocomplete="off">
+  <!-- Título / Nombre de la contraseña -->
+  <div class="mb-3">
+    <label for="name" class="form-label">{{'name' | translate}} *</label>
+    <input id="name" type="text" class="form-control" formControlName="name" placeholder="Course 1ºB" />
+    @if (createOrUpdateCourse.get('name')?.touched && createOrUpdateCourse.get('name')?.invalid) {
+    <div class="text-danger small">
+      @if (createOrUpdateCourse.get('name')?.errors?.['required']) {
+      {{'nameRequired' | translate}}
+      }
+
+    </div>
+    }
+  </div>
+
+  <!-- Usuario -->
+  <div class="mb-3">
+    <label for="programmingLanguage" class="form-label">{{'programmingLanguage' | translate}} *</label>
+    <input id="programmingLanguage" type="text" class="form-control" formControlName="programmingLanguage"
+      placeholder="Flutter, Angular, Springboot..." />
+    @if (createOrUpdateCourse.get('programmingLanguage')?.touched && createOrUpdateCourse.get('programmingLanguage')?.invalid) {
+    <div class="text-danger small">
+      @if (createOrUpdateCourse.get('programmingLanguage')?.errors?.['required']) {
+      {{'programmingLanguageRequired' | translate}} }
+
+    </div>
+    }
+  </div>
+
+
+
+  <!-- Botones de acción -->
+  <div class="d-flex justify-content-end gap-2">
+    <button routerLink="/password-manager" class="btn btn-outline-secondary">{{'cancel' | translate}}</button>
+    <button type="submit" class="btn btn-primary" [disabled]="createOrUpdateCourse.invalid">@if(isLoading
+      ){<app-progress-circular-indicator-component [size]="1"
+        [color]="'light'"></app-progress-circular-indicator-component>}@else {
+      {{'save' | translate}}
+      }</button>
+  </div>
+</form>

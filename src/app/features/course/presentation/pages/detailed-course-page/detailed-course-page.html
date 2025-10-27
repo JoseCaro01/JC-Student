@@ -1,0 +1,93 @@
+<div class="container my-4">
+
+    <div class="mb-4">
+        <div class="flex-grow-1  mb-3 ">
+            <h2 class="card-title mb-1">
+                {{ course()?.name ?? 'Unknow' }}
+            </h2>
+
+            <span class="badge text-bg-info me-3 fs-6">
+                {{ course()?.programmingLanguage?? 'Unknow' }}
+            </span>
+
+            <div class="d-flex flex-row mt-3 gap-2">
+
+                <div class=" flex-grow-1 text-center card p-2">
+                    <p class="mb-0 fw-bold fs-5 ">
+                        {{ course()?.students?.length ?? 0}}
+                    </p>
+                    <small class="text-muted">
+                        <i class="bi bi-people-fill"></i> {{'students'| translate}}
+                    </small>
+                </div>
+
+                <div class=" flex-grow-1 text-center card p-2">
+                    <p class="mb-0 fw-bold fs-5">
+                        {{ course()?.assignments?.length ??0}}
+                    </p>
+                    <small class="text-muted">
+                        <i class="bi bi-list-check"></i> {{'tasks'| translate}}
+                    </small>
+                </div>
+
+                <div class=" flex-grow-1 text-center card p-2">
+                    <p class="mb-0 fw-bold fs-5">
+                        {{ course()?.projects?.length??0 }}
+                    </p>
+                    <small class="text-muted">
+                        <i class="bi bi-folder-fill"></i> {{'projects'| translate}}
+                    </small>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <ul class="d-flex flex-row gap-4 p-0 mb-4" style="list-style: none; ">
+        <li (click)="tabs.set('students')" style="cursor: pointer;" class="p-1"
+            [ngClass]="{'border-2 border-bottom border-primary':tabs()==='students'}"> {{'students' | translate}}</li>
+        <li (click)="tabs.set('assignments')" style="cursor: pointer;" class="p-1"
+            [ngClass]="{'border-2 border-bottom border-primary':tabs()==='assignments'}"> {{'assignments' | translate}}
+        </li>
+        <li (click)="tabs.set('projects')" style="cursor: pointer;" class="p-1"
+            [ngClass]="{'border-2 border-bottom border-primary':tabs()==='projects'}"> {{'projects' | translate}}</li>
+    </ul>
+    @if(tabs()==='students'){
+    @if(loading()){
+    <div class="text-center my-4">
+        <app-student-list-skeleton-component></app-student-list-skeleton-component>
+    </div>
+    }@else {
+    <app-student-list-component [students]="course()?.students??[]"
+        [hasDetail]="(course()?.assignments??[]).length>0 || (course()?.projects??[]).length>0"
+        (onTapDetailed)="openAssignScoreModal($event)" (onTapEdit)="router.navigate(['students',$event.id,'edit'])"
+        (onTapDelete)="openStudentDeleteModal($event)"></app-student-list-component>
+    }
+    }@else if(tabs()==='assignments'){
+    @if(loading()){
+    <div class="text-center my-4">
+        <app-assigment-list-skeleton-component></app-assigment-list-skeleton-component>
+    </div>
+    }@else {
+    <app-assigment-list-component [assignments]="course()?.assignments??[]" [assignmentSelected]="selectedAssignment"
+        (onTapEdit)="router.navigate(['assignments',$event.id,'edit'])"
+        (onTapDelete)="openAssignmentDeleteModal($event)"></app-assigment-list-component>
+    }
+    }@else {
+    @if(loading()){
+    <div class="text-center my-4">
+        <app-project-list-skeleton-component></app-project-list-skeleton-component>
+    </div>
+    }@else {
+    <app-project-list-component [projects]="course()?.projects??[]"
+        (onTapEdit)="router.navigate(['projects',$event.id,'edit'])"
+        (onTapDelete)="openProjectDeleteModal($event)"></app-project-list-component>
+    }
+    }
+
+</div>
+
+
+
+<app-assign-score-modal [courseId]="course()?.id??-1" [studentId]="selectedStudent?.id??-1"
+    (onSave)="onSaveScores($event)"></app-assign-score-modal>

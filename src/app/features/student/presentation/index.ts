@@ -1,0 +1,2 @@
+export { CreateStudentPage, EditStudentPage, StudentListPage } from './pages';
+export { StudentFormComponent, StudentFormSkeletonComponent, StudentListSkeletonComponent, StudentListComponent } from './components';

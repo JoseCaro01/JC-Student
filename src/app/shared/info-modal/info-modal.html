@@ -1,0 +1,19 @@
+<div class="modal fade" [id]="modalId" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-info">
+            <div class="modal-header bg-info text-white d-flex align-items-center">
+                <i class="bi bi-info-circle-fill  me-2"></i>
+                <h5 class="modal-title" id="errorModalLabel">Info</h5>
+                <button type="button" class="btn-close btn-close-white ms-auto" (click)="onAccept()"
+                    aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body d-flex align-items-center">
+                <i class="bi bi-x-circle-fill text-info me-2"></i> <!-- Icono dentro del cuerpo -->
+                <span>{{ infoMessage() |translate }}</span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="onAccept()">{{'close'| translate}}</button>
+            </div>
+        </div>
+    </div>
+</div>

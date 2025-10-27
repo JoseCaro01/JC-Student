@@ -1,1 +1,63 @@
 /* You can add global styles to this file, and also import other style files */
+/* You can add global styles to this file, and also import other style files */
+$enable-dark-mode: true;
+$color-mode-type: data;
+
+// 1️⃣ Colores base
+// Colores base
+$primary: #295fdb; // Nuevo color primario
+$secondary: #6c757d;
+$success: #28a745;
+$info: #17a2b8;
+$warning: #ffc107;
+$danger: #dc3545;
+$light: #f8f9fa;
+$dark: #212529;
+$body-bg: #ffffff;
+$body-color: #212529;
+
+// 2️⃣ Importar Bootstrap
+@import "../node_modules/bootstrap/scss/bootstrap.scss";
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+// 3️⃣ Transición suave
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.shadow-lg {
+    /* sombra grande pero blanca */
+    box-shadow: 0 0.5rem 3rem rgb(0, 0, 0, 0.2) !important;
+}
+
+// 4️⃣ Variables CSS para dark mode
+@include color-mode(dark) {
+    --bs-body-bg: #212529;
+    --bs-body-color: #e0e0e0;
+    --bs-primary: #B39DDB; // Morado claro para el modo oscuro
+    --bs-secondary: #adb5bd;
+    --bs-success: #198754;
+    --bs-info: #0dcaf0;
+    --bs-warning: #ffc107;
+    --bs-danger: #dc3545;
+    --bs-light: #343a40;
+    --bs-dark: #e0e0e0;
+
+    .shadow-lg {
+        /* sombra grande pero blanca */
+        box-shadow: 0 0.5rem 3rem rgba(255, 255, 255, 0.2) !important;
+    }
+
+}
+
+
+// .shadow-white-lg {
+//   /* sombra grande pero blanca */
+//   box-shadow: 0 0.5rem 3rem rgba(255, 255, 255, 0.1);
+// }

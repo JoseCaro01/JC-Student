@@ -1,0 +1,24 @@
+<div class="container my-4">
+    <!-- Título -->
+    <div class="d-flex flex-row align-items-center">
+        <h2 class="flex-grow-1">{{'studentsList' | translate}}</h2> <a routerLink="create"
+            class="btn btn-primary d-flex align-items-center btn-sm">{{'create' | translate}}</a>
+    </div>
+    <div class="d-flex justify-content-end mt-4 mb-4">
+        <app-course-selector-component class="flex-shrink-0"
+            (onChangeSelectedCourse)="getAllStudent($event)"></app-course-selector-component>
+    </div>
+
+    <!-- Loading Replace for my customSpinner -->
+    @if (loading()) {
+    <div class="text-center my-4">
+        <app-student-list-skeleton-component></app-student-list-skeleton-component>
+    </div>
+    }
+
+    <!-- Contenido cuando no está cargando -->
+    @if (!loading()) {
+    <app-student-list-component [students]="students()" (onTapEdit)="router.navigate(['students',$event.id,'edit'])"
+        (onTapDelete)="openDeleteModal($event)"></app-student-list-component>
+    }
+</div>

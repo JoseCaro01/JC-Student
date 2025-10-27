@@ -1,0 +1,19 @@
+<div class="modal fade" [id]="modalId" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-danger">
+      <div class="modal-header bg-danger text-white d-flex align-items-center">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> <!-- Icono de advertencia -->
+        <h5 class="modal-title" id="deleteModalLabel">{{'areYouSure' | translate}}</h5>
+        <button type="button" class="btn-close btn-close-white ms-auto" (click)="onCancel()"
+          aria-label="{{'close' | translate}}"></button>
+      </div>
+      <div class="modal-body d-flex align-items-center">
+        <span>{{ 'areYouSureDelete' | translate}}</span>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="onCancel()">{{'cancel' | translate}}</button>
+        <button type="button" class="btn btn-danger" (click)="onDelete()">{{'delete' | translate}}</button>
+      </div>
+    </div>
+  </div>
+</div>

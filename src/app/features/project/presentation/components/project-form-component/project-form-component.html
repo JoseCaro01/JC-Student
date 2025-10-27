@@ -1,0 +1,48 @@
+<form [formGroup]="createOrUpdateProject" (ngSubmit)="onSubmit()" class="container py-3 card" autocomplete="off">
+    <div class="mb-3">
+        <label for="name" class="form-label">{{'name' | translate}} *</label>
+        <input id="name" type="text" class="form-control" formControlName="name" placeholder="Lorem ipsum" />
+        @if (createOrUpdateProject.get('name')?.touched && createOrUpdateProject.get('name')?.invalid) {
+        <div class="text-danger small">
+            @if (createOrUpdateProject.get('name')?.errors?.['required']) {
+            {{'nameRequired' | translate}}
+            }
+
+        </div>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label for="description" class="form-label">{{'descriptionLabel' | translate}} *</label>
+        <input id="description" type="text" class="form-control" formControlName="description"
+            placeholder="Lorem ipsum..." />
+        @if (createOrUpdateProject.get('description')?.touched &&
+        createOrUpdateProject.get('description')?.invalid) {
+        <div class="text-danger small">
+            @if (createOrUpdateProject.get('description')?.errors?.['required']) {
+            {{'descriptionRequired' | translate}} }
+
+        </div>
+        }
+    </div>
+
+
+    <div class="mb-3">
+        <label for="obligatory" class="form-label">{{'course' | translate}} *</label>
+        <app-course-selector-component [selectedCourseId]="project?.courseId??-1"
+            (onChangeSelectedCourse)="onUpdateCourses($event)"></app-course-selector-component>
+    </div>
+
+
+
+
+    <!-- Botones de acción -->
+    <div class="d-flex justify-content-end gap-2">
+        <button (click)="onCancel.emit()" class="btn btn-outline-secondary">{{'cancel' | translate}}</button>
+        <button type="submit" class="btn btn-primary" [disabled]="createOrUpdateProject.invalid">@if(isLoading
+            ){<app-progress-circular-indicator-component [size]="1"
+                [color]="'light'"></app-progress-circular-indicator-component>}@else {
+            {{'save' | translate}}
+            }</button>
+    </div>
+</form>

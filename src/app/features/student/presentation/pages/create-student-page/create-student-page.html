@@ -1,0 +1,9 @@
+<div class="container my-4">
+
+    <h2>{{'createStudent'| translate}}</h2>
+
+    <app-student-form-component [isLoading]="loading()" (onCreatedOrUpdateStudent)="onCreateStudent($event)"
+        (onCancel)="this.location.back()"></app-student-form-component>
+
+</div>
+

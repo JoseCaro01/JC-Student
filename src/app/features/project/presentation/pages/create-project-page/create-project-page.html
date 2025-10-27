@@ -1,0 +1,9 @@
+<div class="container my-4">
+
+    <h2>{{'createProject'| translate}}</h2>
+
+    <app-project-form-component [isLoading]="loading()" (onCreatedOrUpdateProject)="onCreateProject($event)"
+        (onCancel)="this.location.back()"></app-project-form-component>
+
+</div>
+

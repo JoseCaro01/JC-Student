@@ -1,0 +1,12 @@
+<div class="container my-4">
+
+    <h2>{{'editAssignment'| translate}}</h2>
+    @if(assignment()){
+    <app-assigment-form-component [isLoading]="loading()" [assignment]="assignment()"
+        (onCreatedOrUpdateAssignment)="onEditAssignment($event)"
+        (onCancel)="this.location.back()"></app-assigment-form-component>
+    }@else {
+    <app-assigment-form-skeleton-component></app-assigment-form-skeleton-component>
+    }
+</div>
+

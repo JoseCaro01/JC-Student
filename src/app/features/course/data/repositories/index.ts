@@ -1,0 +1,1 @@
+export {CourseRepositoryImpl} from './course-repository-impl';

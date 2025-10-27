@@ -1,0 +1,13 @@
+<div class="container my-4">
+
+    <h2>{{'editCourse'| translate}}</h2>
+    @if(!initialLoading()){
+    <app-course-form-component [isLoading]="loading()" [course]="course()"
+        (onCreatedOrUpdateCourse)="onUpdateCourse($event)"></app-course-form-component>
+    }@else {
+    <app-course-form-skeleton-component></app-course-form-skeleton-component>
+    }
+
+
+</div>
+

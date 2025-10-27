@@ -1,0 +1,9 @@
+<div class="container my-4">
+
+    <h2>{{'createCourse'| translate}}</h2>
+
+    <app-course-form-component [isLoading]="loading()"
+        (onCreatedOrUpdateCourse)="onCreateCourse($event)"></app-course-form-component>
+
+</div>
+

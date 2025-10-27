@@ -1,0 +1,1 @@
+export { AssignmentRepositoryImpl } from './assignment-repository-impl';

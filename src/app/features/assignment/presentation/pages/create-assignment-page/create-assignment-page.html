@@ -1,0 +1,9 @@
+<div class="container my-4">
+
+    <h2>{{'createAssignment'| translate}}</h2>
+
+    <app-assigment-form-component [isLoading]="loading()" (onCancel)="this.location.back()"
+        (onCreatedOrUpdateAssignment)="onCreateAssignment($event)"></app-assigment-form-component>
+
+</div>
+

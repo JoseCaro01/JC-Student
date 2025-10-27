@@ -10,6 +10,16 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+package-lock.json
+yarn.lock
+
+# Angular cache & temp
+/.angular/cache
+.angular/
+.cache/
+tmp/
+temp/
+
 
 # IDEs and editors
 .idea/
@@ -29,14 +39,30 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/.angular/cache
 .sass-cache/
 /connect.lock
 /coverage
+karma-coverage/
+coverage-final.json
+test-results/
 /libpeerconnection.log
 testem.log
 /typings
 
+# Logs
+*.log
+logs/
+
 # System files
 .DS_Store
 Thumbs.db
+
+# Deployment config
+.vercel/
+.netlify/
+firebase-debug.log
+/.firebase/
+firebase.json
+
+# Enviroments
+src/enviroments/enviroment.ts

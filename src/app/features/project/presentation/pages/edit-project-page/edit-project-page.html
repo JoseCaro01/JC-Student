@@ -1,0 +1,14 @@
+<div class="container my-4">
+
+    <h2>{{'editProject'| translate}}</h2>
+    @if(project()){
+    <app-project-form-component [isLoading]="loading()" [project]="project()"
+        (onCreatedOrUpdateProject)="onEditProject($event)"
+        (onCancel)="this.location.back()"></app-project-form-component>
+    }@else {
+    <app-project-form-skeleton-component></app-project-form-skeleton-component>
+    }
+
+
+</div>
+

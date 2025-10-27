@@ -1,0 +1,46 @@
+  @keyframes pulse {
+      0% {
+          opacity: 0.8;
+      }
+
+      50% {
+          opacity: 0.5;
+      }
+
+      100% {
+          opacity: 0.8;
+      }
+  }
+
+  .skeleton-table {
+      border-collapse: separate;
+      border-spacing: 0 0.5rem;
+      /* Simula un pequeño espacio entre las filas si es necesario */
+  }
+
+  .skeleton-row {
+      /* Aplica la animación a cada fila para el efecto de pulso */
+      animation: pulse 1.5s infinite ease-in-out;
+      height: 48px;
+      /* Altura aproximada de una fila de tabla Bootstrap align-middle */
+  }
+
+  /* Estilos para líneas y bloques de relleno */
+  .skeleton-line {
+      height: 1rem;
+      /* Altura del texto simulado */
+      background-color: rgb(var(--bs-secondary-rgb));
+      /* Gris claro de Bootstrap */
+      border-radius: 0.25rem;
+      /* Pequeño redondeo */
+      margin-top: 0.25rem;
+      margin-bottom: 0.25rem;
+  }
+
+  .skeleton-icon-button {
+      height: 32px;
+      /* Tamaño del botón btn-sm redondeado */
+      width: 32px;
+      background-color: rgb(var(--bs-secondary-rgb));
+      border-radius: 50%;
+  }

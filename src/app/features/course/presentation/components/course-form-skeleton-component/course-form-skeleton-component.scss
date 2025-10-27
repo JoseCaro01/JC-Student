@@ -1,0 +1,47 @@
+ @keyframes pulse {
+     0% {
+         opacity: 0.8;
+     }
+
+     50% {
+         opacity: 0.5;
+     }
+
+     100% {
+         opacity: 0.8;
+     }
+ }
+
+ .skeleton-form {
+     animation: pulse 1.5s infinite ease-in-out;
+ }
+
+ /* Estilos para líneas y bloques de relleno */
+ .skeleton-label {
+     height: 1rem;
+     /* Altura de la etiqueta simulada */
+     width: 30%;
+     /* Ancho de la etiqueta */
+     background-color: #e9ecef;
+     /* Gris claro de Bootstrap */
+     border-radius: 0.25rem;
+     margin-bottom: 0.5rem;
+     /* Separación form-label */
+ }
+
+ .skeleton-input {
+     height: 38px;
+     /* Altura estándar de un input de Bootstrap (form-control) */
+     background-color: #e9ecef;
+     border-radius: 0.375rem;
+     /* Bordes redondeados de Bootstrap */
+ }
+
+ .skeleton-button {
+     height: 38px;
+     /* Altura estándar de un botón de Bootstrap */
+     width: 80px;
+     /* Ancho simulado para los botones (Guardar/Cancelar) */
+     background-color: #e9ecef;
+     border-radius: 0.375rem;
+ }

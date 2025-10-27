@@ -1,0 +1,1 @@
+export { StudentRepositoryImpl } from './student-repositor-impl';

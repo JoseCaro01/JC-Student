@@ -1,0 +1,8 @@
+<!-- <label class="form-label" for="courses">{{"course"| translate}}</label> -->
+<select id="courses" class="form-select"  (change)="onChangeCourse($event)">
+    <option  [selected]="selectedCourseId===-1">{{"selectCourse"|translate}}</option>
+    @for (course of courses(); track $index) {
+        <option [selected]="selectedCourseId==course.id" [value]="course.id">{{course.name}}</option>
+    }
+</select>
+

@@ -1,0 +1,14 @@
+<div class="container my-4">
+
+    <h2>{{'editStudent'| translate}}</h2>
+    @if(student()){
+    <app-student-form-component [isLoading]="loading()" [student]="student()"
+        (onCreatedOrUpdateStudent)="onEditStudent($event)"
+        (onCancel)="this.location.back()"></app-student-form-component>
+    }@else {
+    <app-student-form-skeleton-component></app-student-form-skeleton-component>
+    }
+
+
+</div>
+
